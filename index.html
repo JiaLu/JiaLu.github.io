@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="海事史アーカイブの静的サンプルページ">
-<title>海事史アーカイブ | サンプル</title>
+<meta name="description" content="技術や歴史、読んだ本についてのJiaLuの個人ノート。">
+<title>JiaLu’s Knowledge Base</title>
 <style>
 /* Reference palette: https://uboat.net/media/layout/2014_06/main2017-10.css */
 :root{--blue:#6180a0;--navy:#28456e;--red:#cc0000;--line:#c0c0c0;--panel:#ebebeb;--menu:#e3e3e3}
@@ -18,10 +18,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .languages{position:absolute;right:0;top:0;display:flex;gap:4px;z-index:2}
 .languages button{font:12px Verdana,Arial,sans-serif;min-height:30px;padding:4px 10px;border:1px solid var(--blue);background:#fff;color:var(--navy);cursor:pointer}
 .languages button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.brand{position:absolute;right:18px;bottom:16px;text-align:right;color:white;z-index:1}
-.brand strong{display:block;font-size:26px;letter-spacing:1px;line-height:1.2}
-.brand span{font-size:11px}
-.ship{width:100%;height:150px;display:block}
+.brand{position:absolute;right:24px;bottom:28px;text-align:right;color:white;z-index:1}
+.brand strong{display:block;font:normal 36px Georgia,serif;letter-spacing:.3px;line-height:1.2}
+.brand span{display:block;margin-top:6px;font-size:13px;color:#ffe0a8;letter-spacing:1px}
+@media(max-width:700px){.atlas{position:absolute;left:-85px;width:970px}.masthead:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 25%,#10243f 65%)}.masthead{background:#10243f}.brand{max-width:57%;bottom:21px}.brand span{font-size:11px;letter-spacing:0}}
+.atlas{width:100%;height:150px;display:block}
 .topnav{display:flex;flex-wrap:wrap;background:var(--menu);border-top:1px solid #000;border-bottom:1px solid var(--blue)}
 .topnav a{flex:1;min-width:90px;padding:4px 8px;text-align:center;color:#000;font-size:12px;border:0;border-right:1px solid var(--blue)}
 .topnav a:hover,.topnav a[aria-current]{background:#fff}
@@ -47,8 +48,9 @@ footer{border-top:1px solid var(--blue);margin-top:2px}
 .footerlinks a{border:0;border-right:1px solid var(--blue);padding:4px 16px;font-size:11px;color:#000}
 .copyright{margin-top:2px;padding:5px;text-align:center;background:var(--blue);color:#fff;font-size:11px}
 .skip{position:absolute;top:-100px;background:white;padding:8px;z-index:5}.skip:focus{top:4px}
-@media(max-width:760px){.layout{grid-template-columns:155px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0}.right>.small{grid-column:1/-1}.brand strong{font-size:20px}.brand{right:10px}.ship .tower{opacity:.65}}
-@media(max-width:480px){.page{width:calc(100% - 16px);margin-top:8px}.layout{display:flex;flex-direction:column}main{order:0;width:100%;border:1px solid var(--line);padding:4px 12px 18px;min-height:0}.left{order:1;width:100%;padding:8px 0}.left .linklist{display:flex;flex-wrap:wrap;gap:5px 16px;margin-bottom:10px}.right{order:2;width:100%;display:block}.topnav a{min-width:30%;font-size:11px}.brand strong{font-size:18px}.brand span{font-size:10px}.masthead{height:150px}h1{font-size:19px}.languages button{min-height:34px}.breadcrumb{margin-bottom:8px}}
+@media(max-width:760px){.layout{grid-template-columns:155px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0}.right>.small{grid-column:1/-1}.brand strong{font-size:20px}.brand{right:10px}}
+@media(max-width:480px){.page{width:calc(100% - 16px);margin-top:8px}.layout{display:flex;flex-direction:column}main{order:0;width:100%;border:1px solid var(--line);padding:4px 12px 18px;min-height:0}.left{order:1;width:100%;padding:8px 0}.left .linklist{display:flex;flex-wrap:wrap;gap:5px 16px;margin-bottom:10px}.right{order:2;width:100%;display:block}.topnav a{min-width:30%;font-size:11px}.atlas{left:-106px;width:970px;transform:scale(.82);transform-origin:106px center;mask-image:linear-gradient(transparent,black 18%,black 82%,transparent)}.brand strong{font-size:clamp(17px,5.4vw,21px)}.brand{max-width:54%;bottom:15px}.brand span{font-size:10px}.masthead{height:150px}h1{font-size:19px}.languages button{min-height:34px}.breadcrumb{margin-bottom:8px}}
+@media(max-width:360px){.atlas{transform:scale(.72)}}
 @media print{.languages,.skip{display:none}.page{width:100%;margin:0}body{font-size:10pt}.layout{display:block}.left,.right{display:none}main{border:0}.masthead{height:150px}a{color:#000}}
 </style>
 </head>
@@ -63,22 +65,42 @@ footer{border-top:1px solid var(--blue);margin-top:2px}
 <button type="button" lang="zh-CN" data-lang="zh-CN" aria-pressed="false">中文</button>
 </div>
 <!-- Original decorative illustration. No remote images or scripts. -->
-<svg class="ship" viewBox="0 0 970 150" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
-<rect y="84" width="970" height="54" fill="#7d97ad"/><path d="M0 85H970M0 139H970" stroke="#c0c0c0" fill="none"/>
-<g class="tower" stroke="#777" stroke-width="1">
-<path d="M25 129L69 116H143L168 100H296L339 117H547L603 129L580 142H82Z" fill="#bcbcbc"/>
-<path d="M164 115V70L188 54H247L268 69V116" fill="#b0b0b0"/>
-<path d="M181 56V44H243V57M204 44V12M211 44V20M233 44V31" fill="none" stroke-width="3"/>
-<path d="M170 73H259M169 94H268M179 103H263M84 115V95H145V113M279 115V91H318V117" fill="none"/>
-<path d="M81 93L128 91M296 91L348 93M207 44L550 116" fill="none"/>
-<rect x="187" y="63" width="14" height="8" fill="#555"/><rect x="222" y="63" width="14" height="8" fill="#555"/>
-<path d="M100 128H489" stroke="#888"/><path d="M380 130H400M410 130H430M440 130H460M470 130H490M500 130H520M530 130H550" stroke="#555" stroke-width="4"/>
-</g></svg>
-<div class="brand"><strong>MARITIME ARCHIVE</strong><span data-i18n="subtitle">海事史と記録をたどる</span></div>
+<svg class="atlas" viewBox="0 0 970 150" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="85%" y2="30%"><stop stop-color="#2d5971"/><stop offset="1" stop-color="#10243f"/></linearGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f4c483"/><stop offset="1" stop-color="#fff3ca"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffdb89" stop-opacity=".7"/><stop offset="1" stop-color="#ffdb89" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#ffdfa1"/>
+</defs>
+<rect width="970" height="150" fill="url(#sky)"/>
+<g fill="#fff4d5" opacity=".75"><circle cx="12" cy="120" r="0.4"/><circle cx="782" cy="100" r="0.4"/><circle cx="700" cy="11" r="0.4"/><circle cx="115" cy="137" r="0.4"/><circle cx="728" cy="35" r="0.4"/><circle cx="758" cy="8" r="0.9"/><circle cx="62" cy="34" r="0.4"/><circle cx="548" cy="114" r="0.9"/><circle cx="422" cy="52" r="0.9"/><circle cx="95" cy="30" r="0.4"/><circle cx="788" cy="103" r="0.6"/><circle cx="203" cy="52" r="0.6"/><circle cx="401" cy="93" r="0.9"/><circle cx="252" cy="53" r="0.9"/><circle cx="222" cy="106" r="0.9"/><circle cx="678" cy="140" r="0.4"/><circle cx="52" cy="46" r="0.6"/><circle cx="137" cy="52" r="0.4"/><circle cx="856" cy="96" r="0.4"/><circle cx="88" cy="135" r="0.6"/><circle cx="666" cy="55" r="0.4"/><circle cx="815" cy="110" r="0.9"/><circle cx="376" cy="49" r="0.6"/><circle cx="656" cy="56" r="0.6"/><circle cx="42" cy="67" r="0.6"/><circle cx="300" cy="85" r="0.9"/><circle cx="405" cy="123" r="0.9"/><circle cx="666" cy="80" r="0.4"/><circle cx="767" cy="24" r="0.6"/><circle cx="917" cy="45" r="0.9"/><circle cx="638" cy="139" r="0.9"/><circle cx="302" cy="23" r="0.4"/><circle cx="197" cy="7" r="0.9"/><circle cx="383" cy="24" r="0.9"/><circle cx="408" cy="72" r="0.6"/><circle cx="664" cy="50" r="0.4"/><circle cx="465" cy="51" r="0.6"/><circle cx="455" cy="103" r="0.4"/><circle cx="575" cy="30" r="0.6"/><circle cx="101" cy="30" r="0.4"/><circle cx="205" cy="85" r="0.4"/><circle cx="730" cy="38" r="0.6"/><circle cx="59" cy="127" r="0.9"/><circle cx="807" cy="131" r="0.6"/><circle cx="881" cy="95" r="0.9"/><circle cx="502" cy="9" r="0.4"/><circle cx="497" cy="35" r="0.9"/><circle cx="620" cy="127" r="0.4"/><circle cx="260" cy="125" r="0.6"/><circle cx="357" cy="60" r="0.4"/><circle cx="99" cy="96" r="0.9"/><circle cx="289" cy="114" r="0.4"/><circle cx="46" cy="33" r="0.4"/><circle cx="580" cy="12" r="0.9"/><circle cx="908" cy="52" r="0.4"/><circle cx="969" cy="76" r="0.9"/><circle cx="188" cy="141" r="0.6"/><circle cx="571" cy="131" r="0.9"/><circle cx="726" cy="128" r="0.6"/><circle cx="232" cy="134" r="0.4"/><circle cx="734" cy="118" r="0.6"/><circle cx="734" cy="119" r="0.6"/><circle cx="136" cy="95" r="0.4"/><circle cx="535" cy="88" r="0.9"/><circle cx="196" cy="74" r="0.9"/><circle cx="388" cy="42" r="0.4"/><circle cx="873" cy="30" r="0.9"/><circle cx="435" cy="53" r="0.4"/><circle cx="251" cy="97" r="0.6"/><circle cx="209" cy="108" r="0.9"/><circle cx="314" cy="138" r="0.9"/><circle cx="248" cy="68" r="0.9"/><circle cx="961" cy="9" r="0.4"/><circle cx="483" cy="70" r="0.6"/><circle cx="549" cy="51" r="0.6"/><circle cx="833" cy="93" r="0.4"/><circle cx="410" cy="8" r="0.6"/><circle cx="393" cy="50" r="0.4"/><circle cx="219" cy="82" r="0.6"/><circle cx="304" cy="94" r="0.4"/><circle cx="789" cy="55" r="0.4"/><circle cx="255" cy="122" r="0.6"/><circle cx="462" cy="71" r="0.9"/><circle cx="185" cy="106" r="0.4"/><circle cx="69" cy="123" r="0.4"/><circle cx="304" cy="121" r="0.4"/><circle cx="0" cy="70" r="0.6"/><circle cx="279" cy="72" r="0.6"/><circle cx="910" cy="62" r="0.9"/><circle cx="314" cy="103" r="0.4"/><circle cx="244" cy="36" r="0.9"/><circle cx="553" cy="81" r="0.4"/><circle cx="686" cy="146" r="0.9"/><circle cx="192" cy="5" r="0.6"/><circle cx="928" cy="138" r="0.6"/><circle cx="963" cy="78" r="0.9"/><circle cx="480" cy="132" r="0.6"/><circle cx="316" cy="99" r="0.6"/><circle cx="693" cy="54" r="0.9"/><circle cx="907" cy="56" r="0.6"/><circle cx="49" cy="146" r="0.4"/><circle cx="722" cy="61" r="0.4"/><circle cx="868" cy="105" r="0.9"/><circle cx="934" cy="82" r="0.6"/><circle cx="110" cy="140" r="0.4"/><circle cx="335" cy="63" r="0.9"/><circle cx="503" cy="109" r="0.4"/><circle cx="784" cy="12" r="0.6"/><circle cx="320" cy="11" r="0.6"/><circle cx="230" cy="137" r="0.6"/><circle cx="559" cy="36" r="0.4"/><circle cx="23" cy="126" r="0.6"/><circle cx="450" cy="69" r="0.6"/><circle cx="776" cy="122" r="0.9"/><circle cx="702" cy="0" r="0.9"/><circle cx="846" cy="86" r="0.4"/><circle cx="172" cy="22" r="0.6"/><circle cx="879" cy="91" r="0.4"/><circle cx="958" cy="145" r="0.6"/><circle cx="931" cy="82" r="0.9"/><circle cx="398" cy="51" r="0.6"/><circle cx="224" cy="14" r="0.9"/><circle cx="890" cy="114" r="0.4"/><circle cx="904" cy="105" r="0.6"/><circle cx="769" cy="102" r="0.4"/><circle cx="836" cy="132" r="0.6"/><circle cx="438" cy="61" r="0.9"/><circle cx="263" cy="23" r="0.6"/><circle cx="57" cy="35" r="0.9"/><circle cx="314" cy="50" r="0.4"/><circle cx="660" cy="97" r="0.6"/><circle cx="234" cy="70" r="0.6"/><circle cx="348" cy="107" r="0.6"/><circle cx="854" cy="69" r="0.9"/><circle cx="450" cy="107" r="0.6"/></g>
+<g fill="none" stroke="#efcf93" stroke-width=".65" opacity=".75" transform="translate(195 119)">
+<circle r="95"/><circle r="85"/><circle r="115" opacity=".4"/><path transform="rotate(0)" d="M0 -94v7"/><path transform="rotate(5)" d="M0 -94v3"/><path transform="rotate(10)" d="M0 -94v3"/><path transform="rotate(15)" d="M0 -94v7"/><path transform="rotate(20)" d="M0 -94v3"/><path transform="rotate(25)" d="M0 -94v3"/><path transform="rotate(30)" d="M0 -94v7"/><path transform="rotate(35)" d="M0 -94v3"/><path transform="rotate(40)" d="M0 -94v3"/><path transform="rotate(45)" d="M0 -94v7"/><path transform="rotate(50)" d="M0 -94v3"/><path transform="rotate(55)" d="M0 -94v3"/><path transform="rotate(60)" d="M0 -94v7"/><path transform="rotate(65)" d="M0 -94v3"/><path transform="rotate(70)" d="M0 -94v3"/><path transform="rotate(75)" d="M0 -94v7"/><path transform="rotate(80)" d="M0 -94v3"/><path transform="rotate(85)" d="M0 -94v3"/><path transform="rotate(90)" d="M0 -94v7"/><path transform="rotate(95)" d="M0 -94v3"/><path transform="rotate(100)" d="M0 -94v3"/><path transform="rotate(105)" d="M0 -94v7"/><path transform="rotate(110)" d="M0 -94v3"/><path transform="rotate(115)" d="M0 -94v3"/><path transform="rotate(120)" d="M0 -94v7"/><path transform="rotate(125)" d="M0 -94v3"/><path transform="rotate(130)" d="M0 -94v3"/><path transform="rotate(135)" d="M0 -94v7"/><path transform="rotate(140)" d="M0 -94v3"/><path transform="rotate(145)" d="M0 -94v3"/><path transform="rotate(150)" d="M0 -94v7"/><path transform="rotate(155)" d="M0 -94v3"/><path transform="rotate(160)" d="M0 -94v3"/><path transform="rotate(165)" d="M0 -94v7"/><path transform="rotate(170)" d="M0 -94v3"/><path transform="rotate(175)" d="M0 -94v3"/><path transform="rotate(180)" d="M0 -94v7"/><path transform="rotate(185)" d="M0 -94v3"/><path transform="rotate(190)" d="M0 -94v3"/><path transform="rotate(195)" d="M0 -94v7"/><path transform="rotate(200)" d="M0 -94v3"/><path transform="rotate(205)" d="M0 -94v3"/><path transform="rotate(210)" d="M0 -94v7"/><path transform="rotate(215)" d="M0 -94v3"/><path transform="rotate(220)" d="M0 -94v3"/><path transform="rotate(225)" d="M0 -94v7"/><path transform="rotate(230)" d="M0 -94v3"/><path transform="rotate(235)" d="M0 -94v3"/><path transform="rotate(240)" d="M0 -94v7"/><path transform="rotate(245)" d="M0 -94v3"/><path transform="rotate(250)" d="M0 -94v3"/><path transform="rotate(255)" d="M0 -94v7"/><path transform="rotate(260)" d="M0 -94v3"/><path transform="rotate(265)" d="M0 -94v3"/><path transform="rotate(270)" d="M0 -94v7"/><path transform="rotate(275)" d="M0 -94v3"/><path transform="rotate(280)" d="M0 -94v3"/><path transform="rotate(285)" d="M0 -94v7"/><path transform="rotate(290)" d="M0 -94v3"/><path transform="rotate(295)" d="M0 -94v3"/><path transform="rotate(300)" d="M0 -94v7"/><path transform="rotate(305)" d="M0 -94v3"/><path transform="rotate(310)" d="M0 -94v3"/><path transform="rotate(315)" d="M0 -94v7"/><path transform="rotate(320)" d="M0 -94v3"/><path transform="rotate(325)" d="M0 -94v3"/><path transform="rotate(330)" d="M0 -94v7"/><path transform="rotate(335)" d="M0 -94v3"/><path transform="rotate(340)" d="M0 -94v3"/><path transform="rotate(345)" d="M0 -94v7"/><path transform="rotate(350)" d="M0 -94v3"/><path transform="rotate(355)" d="M0 -94v3"/>
+<ellipse rx="213" ry="54" transform="rotate(-15)"/><ellipse rx="174" ry="70" transform="rotate(16)"/>
+</g>
+<path d="M0 98L40 72 112 113 159 88 265 108 314 78 350 88 402 55 494 106 530 92 658 150H0" fill="#456982"/>
+<path d="M0 84L81 127 125 103 242 136 337 91 381 112 427 81 540 150H0" fill="#21435e"/>
+<path d="M0 115L50 109 112 133 249 129 302 114 352 128 443 103 590 150H0" fill="#10243f"/>
+<g fill="none" stroke="#b4d2da" stroke-width=".7"><path d="M17 43L52 53 71 20 103 35M346 52L379 29 431 40 472 16 502 34"/></g>
+<g fill="#fff0c5"><circle cx="17" cy="43" r="2"/><circle cx="71" cy="20" r="2"/><circle cx="103" cy="35" r="2"/><circle cx="346" cy="52" r="2"/><circle cx="431" cy="40" r="2"/><circle cx="472" cy="16" r="2"/><circle cx="502" cy="34" r="2"/></g>
+<ellipse cx="195" cy="96" rx="85" ry="63" fill="url(#light)"/>
+<use href="#star" x="52" y="53"/><use href="#star" x="379" y="29"/><use href="#star" x="236" y="68"/>
+<g transform="translate(195 58) scale(1.65)"><use href="#star"/></g>
+<g transform="translate(195 134)"><path fill="#132c48" stroke="#eab770" stroke-width="3" d="M0 1Q-9 -7 -80 -4L-64 -32Q-21 -32 0 -13"/>
+<path fill="url(#paper)" d="M0 -3Q-22 -12 -75 -8L-59 -34Q-27 -34 0 -13"/>
+<path fill="url(#paper)" stroke="#bf925b" d="M0 -4Q-27 -20 -68 -13L-54 -40Q-20 -39 0 -13"/>
+<path fill="url(#paper)" stroke="#be9256" d="M0 -5Q-25 -24 -61 -20L-47 -47Q-18 -45 0 -13"/>
+<path fill="#ffefd0" d="M0 -6Q-19 -28 -52 -26L-37 -52Q-14 -46 0 -13"/><g transform="scale(-1 1)"><path fill="#132c48" stroke="#eab770" stroke-width="3" d="M0 1Q-9 -7 -80 -4L-64 -32Q-21 -32 0 -13"/>
+<path fill="url(#paper)" d="M0 -3Q-22 -12 -75 -8L-59 -34Q-27 -34 0 -13"/>
+<path fill="url(#paper)" stroke="#bf925b" d="M0 -4Q-27 -20 -68 -13L-54 -40Q-20 -39 0 -13"/>
+<path fill="url(#paper)" stroke="#be9256" d="M0 -5Q-25 -24 -61 -20L-47 -47Q-18 -45 0 -13"/>
+<path fill="#ffefd0" d="M0 -6Q-19 -28 -52 -26L-37 -52Q-14 -46 0 -13"/></g></g>
+</svg>
+<div class="brand"><strong>JiaLu’s Knowledge&nbsp;Base</strong><span data-i18n="subtitle">学びと読書の記録</span></div>
 </div>
 <nav class="topnav" aria-label="Main navigation">
 <a href="#top" aria-current="page" data-i18n="home">ホーム</a>
-<a href="#catalog" data-i18n="ships">艦艇資料</a>
+<a href="#catalog" data-i18n="topics">分野別索引</a>
 <a href="#people" data-i18n="people">人物</a>
 <a href="#history" data-i18n="history">歴史</a>
 <a href="#news" data-i18n="news">更新情報</a>
@@ -86,45 +108,45 @@ footer{border-top:1px solid var(--blue);margin-top:2px}
 <a href="#about" data-i18n="about">このサイトについて</a>
 </nav>
 </header>
-<div class="breadcrumb"><span data-i18n="home">ホーム</span> &gt; <span data-i18n="sample">フレーム・サンプル</span></div>
+<div class="breadcrumb"><span data-i18n="home">ホーム</span> &gt; <span data-i18n="sample">総合案内</span></div>
 <div class="layout">
 <aside class="left">
 <h2 style="margin-top:8px" data-i18n="explore">資料を探す</h2>
 <ul class="linklist">
-<li><a href="#catalog" data-i18n="ships">艦艇資料</a></li>
+<li><a href="#catalog" data-i18n="topics">分野別索引</a></li>
 <li><a href="#people" data-i18n="people">人物</a></li>
 <li><a href="#history" data-i18n="history">歴史</a></li>
 <li><a href="#books" data-i18n="books">参考図書</a></li>
 <li><a href="#news" data-i18n="news">更新情報</a></li>
 </ul>
-<section class="box"><h2 data-i18n="featured">注目の資料</h2><p data-i18n="featuredText">一つの記録から、海の歴史をひもとく。</p><a href="#catalog" data-i18n="browse">資料一覧を見る →</a></section>
-<section class="box"><h2 data-i18n="guide">閲覧ガイド</h2><p data-i18n="guideText">艦艇・人物・年代の各項目から資料をご覧いただけます。</p></section>
+<section class="box"><h2 data-i18n="featured">注目の資料</h2><p data-i18n="featuredText">技術メモや読書記録を分野別に探せます。</p><a href="#catalog" data-i18n="browse">資料一覧を見る →</a></section>
+<section class="box"><h2 data-i18n="guide">閲覧ガイド</h2><p data-i18n="guideText">索引のほか、人物や歴史の項目からも資料を探せます。</p></section>
 <section class="box"><h2 data-i18n="languages">3つの言語で読む</h2><p data-i18n="languageText">右上のボタンで表示言語を切り替えられます。</p></section>
 </aside>
 <main id="main">
 <p class="tagline" data-i18n="notice">デザイン確認用のサンプルです。掲載内容は仮のものです。</p>
-<section id="about"><h1 data-i18n="welcome">海事史アーカイブへようこそ</h1>
-<p data-i18n="intro">海を舞台にした歴史を、艦艇、人物、そして記録からたどる資料サイトです。さまざまな資料を読み比べながら、それぞれの時代の背景を探ります。</p>
+<section id="about"><h1 data-i18n="welcome">このノートについて</h1>
+<p data-i18n="intro">JiaLuが日々の調べものや読書で学んだことを書き留める場所です。技術を試したときのメモや、歴史上の人物にまつわる話、気になった本の記録などを集めていきます。</p>
 <p data-i18n="intro2">左側に資料への入口、中央に記事と更新情報、右側に関連資料を配置しています。各項目から、このページ内のサンプルをご覧いただけます。</p></section>
 <section id="news"><h2 data-i18n="newsTitle">このサイトの更新情報</h2>
 <article class="news"><time datetime="2026-10-07">2026.10.07</time><h3 data-i18n="update1">3言語対応のサンプルを公開</h3><p data-i18n="update1Text">英語・日本語・中国語で、見出し、本文、メニューを切り替えられるようになりました。</p></article>
 <article class="news"><time datetime="2026-10-06">2026.10.06</time><h3 data-i18n="update2">資料一覧のフレームを作成</h3><p data-i18n="update2Text">基本情報を比較しやすい一覧表と、関連資料の案内欄を用意しました。</p></article>
 </section>
-<section id="catalog"><h2 data-i18n="catalogTitle">艦艇資料 — 一覧サンプル</h2>
+<section id="catalog"><h2 data-i18n="catalogTitle">分野別索引</h2>
 <table><caption data-i18n="tableNote">以下はレイアウト確認用の架空データです。</caption>
 <thead><tr><th scope="col" data-i18n="record">資料番号</th><th scope="col" data-i18n="category">分類</th><th scope="col" data-i18n="contents">内容</th></tr></thead>
-<tbody><tr><td>A-001</td><td data-i18n="shipType">艦艇</td><td data-i18n="shipRecord">諸元・建造記録</td></tr><tr><td>A-002</td><td data-i18n="personType">人物</td><td data-i18n="personRecord">略歴・関連文献</td></tr><tr><td>A-003</td><td data-i18n="historyType">歴史</td><td data-i18n="historyRecord">年表・航海記録</td></tr></tbody>
+<tbody><tr><td>A-001</td><td data-i18n="techType">技術</td><td data-i18n="techRecord">プログラミング・実験ノート</td></tr><tr><td>A-002</td><td data-i18n="personType">人物</td><td data-i18n="personRecord">略歴・関連文献</td></tr><tr><td>A-003</td><td data-i18n="historyType">歴史</td><td data-i18n="historyRecord">年表・史料</td></tr></tbody>
 </table></section>
-<section id="people"><h2 data-i18n="peopleTitle">人物と記録</h2><p data-i18n="peopleText">人物の略歴や関連する艦艇、参考文献などを掲載するためのスペースです。</p></section>
-<section id="history"><h2 data-i18n="historyTitle">歴史を読む</h2><details><summary data-i18n="timeline">年表のサンプルを開く</summary><p data-i18n="timelineText">ここに年代ごとの出来事、航海の記録、出典へのリンクを追加できます。</p></details></section>
+<section id="people"><h2 data-i18n="peopleTitle">人物と記録</h2><p data-i18n="peopleText">人物の生涯や主な著作、参考文献を紹介します。</p></section>
+<section id="history"><h2 data-i18n="historyTitle">歴史を読む</h2><details><summary data-i18n="timeline">年表のサンプルを開く</summary><p data-i18n="timelineText">年代ごとの出来事や関連する史料へのリンクをまとめます。</p></details></section>
 </main>
 <aside class="right">
-<section class="box" id="books"><h2 data-i18n="bookTitle">参考図書の紹介</h2><div class="book" aria-hidden="true">MARITIME<br>HISTORY</div><h3 data-i18n="bookName">海の歴史を読む</h3><p data-i18n="bookText">書籍の表紙・書名・著者・紹介文を配置するサンプルです。</p><span class="small" data-i18n="bookNote">※実在する書籍ではありません。</span></section>
-<section class="box"><h2 data-i18n="related">関連資料</h2><p><a href="#catalog" data-i18n="ships">艦艇資料</a><br><a href="#people" data-i18n="people">人物</a><br><a href="#history" data-i18n="history">歴史</a></p></section>
+<section class="box" id="books"><h2 data-i18n="bookTitle">参考図書の紹介</h2><div class="book" aria-hidden="true">FIELD<br>NOTES</div><h3 data-i18n="bookName">知識をつなぐノート術</h3><p data-i18n="bookText">書籍の表紙・書名・著者・紹介文を配置するサンプルです。</p><span class="small" data-i18n="bookNote">※実在する書籍ではありません。</span></section>
+<section class="box"><h2 data-i18n="related">関連資料</h2><p><a href="#catalog" data-i18n="topics">分野別索引</a><br><a href="#people" data-i18n="people">人物</a><br><a href="#history" data-i18n="history">歴史</a></p></section>
 <p class="small" data-i18n="referenceNote">uboat.net の配色と3カラム構成を参考にした独立したサンプルページです。</p>
 </aside>
 </div>
-<footer><nav class="footerlinks" aria-label="Footer navigation"><a href="#top" data-i18n="home">ホーム</a><a href="#about" data-i18n="about">このサイトについて</a><a href="#news" data-i18n="news">更新情報</a><a href="https://uboat.net/" target="_blank" rel="noopener noreferrer" data-i18n="reference">参照サイト ↗</a></nav><div class="copyright">MARITIME ARCHIVE · <span data-i18n="sample">フレーム・サンプル</span> · 2026</div></footer>
+<footer><nav class="footerlinks" aria-label="Footer navigation"><a href="#top" data-i18n="home">ホーム</a><a href="#about" data-i18n="about">このサイトについて</a><a href="#news" data-i18n="news">更新情報</a><a href="https://uboat.net/" target="_blank" rel="noopener noreferrer" data-i18n="reference">参照サイト ↗</a></nav><div class="copyright">JiaLu’s Knowledge Base · <span data-i18n="sample">総合案内</span> · 2026</div></footer>
 </div>
 <script>
 'use strict';
@@ -133,12 +155,12 @@ const ja = Object.fromEntries(Array.from(document.querySelectorAll('[data-i18n]'
 const translations = {
 ja,
 en: {
-skip:"Skip to content",subtitle:"Exploring maritime history and records",home:"Home",ships:"Vessels",people:"People",history:"History",news:"What's new",books:"Books",about:"About this site",sample:"Sample layout",explore:"Explore the archive",featured:"Featured records",featuredText:"Discover maritime history, one record at a time.",browse:"Browse the records →",guide:"Reader's guide",guideText:"Explore the archive by vessel, person or period.",languages:"Read in 3 languages",languageText:"Use the buttons at the top right to change the language.",notice:"Design sample. All entries on this page are placeholders.",welcome:"Welcome to the Maritime Archive",intro:"Explore maritime history through vessels, people and records. Compare source materials and discover the context behind each period.",intro2:"Find archive links on the left, articles and updates in the center, and related material on the right. The links lead to sample sections on this page.",newsTitle:"What's new on this site",update1:"A sample in three languages",update1Text:"Switch headings, articles and navigation between English, Japanese and Chinese.",update2:"A framework for archive records",update2Text:"A reference table and related material panels provide a starting point for the archive.",catalogTitle:"Vessels — sample records",tableNote:"Fictional entries for demonstrating the layout.",record:"Record",category:"Category",contents:"Contents",shipType:"Vessel",shipRecord:"Specifications and construction",personType:"Person",personRecord:"Biography and bibliography",historyType:"History",historyRecord:"Timeline and voyage records",peopleTitle:"People and records",peopleText:"A space for biographies, associated vessels and reference materials.",historyTitle:"Explore the history",timeline:"Open the sample timeline",timelineText:"Add events by year, voyage records and links to sources here.",bookTitle:"Selected book",bookName:"Reading maritime history",bookText:"A sample space for a book cover, title, author and introduction.",bookNote:"This is a fictional book.",related:"Related material",referenceNote:"An independent sample inspired by the colors and three-column layout of uboat.net.",reference:"Reference website ↗"
+skip:"Skip to content",subtitle:"Study notes and reading journals",home:"Home",topics:"Topic index",people:"People",history:"History",news:"What's new",books:"Books",about:"About this site",sample:"Overview",explore:"Explore the archive",featured:"Featured records",featuredText:"Browse technical notes and reading journals by topic.",browse:"Browse the records →",guide:"Reader's guide",guideText:"Use the topic index or browse by person or historical period.",languages:"Read in 3 languages",languageText:"Use the buttons at the top right to change the language.",notice:"Design sample. All entries on this page are placeholders.",welcome:"About this notebook",intro:"I’m JiaLu. This is where I keep notes on what I try, research and read, from technical experiments to historical figures and books that caught my eye.",intro2:"Find archive links on the left, articles and updates in the center, and related material on the right. The links lead to sample sections on this page.",newsTitle:"What's new on this site",update1:"A sample in three languages",update1Text:"Switch headings, articles and navigation between English, Japanese and Chinese.",update2:"A framework for archive records",update2Text:"A reference table and related material panels provide a starting point for the archive.",catalogTitle:"Topic index",tableNote:"Fictional entries for demonstrating the layout.",record:"Record",category:"Category",contents:"Contents",techType:"Technology",techRecord:"Programming and experiments",personType:"Person",personRecord:"Biography and bibliography",historyType:"History",historyRecord:"Timelines and sources",peopleTitle:"People and records",peopleText:"Biographies, selected works and further reading.",historyTitle:"Explore the history",timeline:"Open the sample timeline",timelineText:"Events by year with links to historical sources.",bookTitle:"Selected book",bookName:"Connecting Ideas in a Notebook",bookText:"A sample space for a book cover, title, author and introduction.",bookNote:"This is a fictional book.",related:"Related material",referenceNote:"An independent sample inspired by the colors and three-column layout of uboat.net.",reference:"Reference website ↗"
 },
 "zh-CN":{
-skip:"跳至正文",subtitle:"探索海事历史与档案",home:"首页",ships:"舰艇资料",people:"人物",history:"历史",news:"更新动态",books:"参考书籍",about:"关于本站",sample:"页面框架示例",explore:"浏览档案",featured:"精选资料",featuredText:"从一份记录出发，探索海洋历史。",browse:"浏览资料列表 →",guide:"阅读指南",guideText:"您可以按舰艇、人物或年代浏览资料。",languages:"三种语言阅读",languageText:"使用右上角的按钮切换显示语言。",notice:"本页为设计示例，所展示的内容均为占位内容。",welcome:"欢迎来到海事历史档案馆",intro:"通过舰艇、人物与档案探索海事历史。对照不同资料，了解各个时代的历史背景。",intro2:"左侧提供资料入口，中间展示文章和更新动态，右侧介绍相关资料。各链接均指向本页中的示例栏目。",newsTitle:"本站更新动态",update1:"发布三语页面示例",update1Text:"标题、正文和导航菜单现可在英语、日语和中文之间切换。",update2:"建立资料列表框架",update2Text:"提供便于比较基本信息的表格，以及相关资料介绍栏。",catalogTitle:"舰艇资料 — 列表示例",tableNote:"以下为用于展示页面布局的虚构数据。",record:"资料编号",category:"分类",contents:"内容",shipType:"舰艇",shipRecord:"技术参数与建造记录",personType:"人物",personRecord:"生平与参考文献",historyType:"历史",historyRecord:"年表与航海记录",peopleTitle:"人物与记录",peopleText:"此处可展示人物生平、相关舰艇及参考文献。",historyTitle:"阅读历史",timeline:"展开年表示例",timelineText:"您可以在此添加各年代的事件、航海记录及资料来源链接。",bookTitle:"参考书籍介绍",bookName:"阅读海洋历史",bookText:"此处可展示书籍封面、书名、作者和简介。",bookNote:"此书为虚构示例。",related:"相关资料",referenceNote:"本独立示例参考了 uboat.net 的配色与三栏布局。",reference:"参考网站 ↗"
+skip:"跳至正文",subtitle:"学习与阅读笔记",home:"首页",topics:"主题索引",people:"人物",history:"历史",news:"更新动态",books:"参考书籍",about:"关于本站",sample:"概览",explore:"浏览档案",featured:"精选资料",featuredText:"按主题浏览技术笔记和读书记录。",browse:"浏览资料列表 →",guide:"阅读指南",guideText:"可以通过主题索引、人物或历史时期查找资料。",languages:"三种语言阅读",languageText:"使用右上角的按钮切换显示语言。",notice:"本页为设计示例，所展示的内容均为占位内容。",welcome:"关于这本笔记",intro:"我是 JiaLu。这里记录我在日常探索和阅读中的收获，包括技术实践、历史人物的故事和读书笔记。",intro2:"左侧提供资料入口，中间展示文章和更新动态，右侧介绍相关资料。各链接均指向本页中的示例栏目。",newsTitle:"本站更新动态",update1:"发布三语页面示例",update1Text:"标题、正文和导航菜单现可在英语、日语和中文之间切换。",update2:"建立资料列表框架",update2Text:"提供便于比较基本信息的表格，以及相关资料介绍栏。",catalogTitle:"主题索引",tableNote:"以下为用于展示页面布局的虚构数据。",record:"资料编号",category:"分类",contents:"内容",techType:"技术",techRecord:"编程与实验笔记",personType:"人物",personRecord:"生平与参考文献",historyType:"历史",historyRecord:"年表与史料",peopleTitle:"人物与记录",peopleText:"介绍人物生平、主要著作及参考文献。",historyTitle:"阅读历史",timeline:"展开年表示例",timelineText:"按年代整理历史事件和相关史料链接。",bookTitle:"参考书籍介绍",bookName:"用笔记串联知识",bookText:"此处可展示书籍封面、书名、作者和简介。",bookNote:"此书为虚构示例。",related:"相关资料",referenceNote:"本独立示例参考了 uboat.net 的配色与三栏布局。",reference:"参考网站 ↗"
 }};
-const titles = {ja:"海事史アーカイブ | サンプル",en:"Maritime Archive | Sample","zh-CN":"海事历史档案馆 | 示例"};
+const titles = {ja:"JiaLu’s Knowledge Base",en:"JiaLu’s Knowledge Base","zh-CN":"JiaLu’s Knowledge Base · 个人知识库"};
 function setLanguage(lang) {
 if (!Object.hasOwn(translations, lang)) lang = 'ja';
 document.documentElement.lang = lang;
